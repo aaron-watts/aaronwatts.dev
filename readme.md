@@ -5,7 +5,7 @@
 ## Latest Article
 
 <div id="latest">
-    <a href="https://aaronwatts.dev/blog/my-website/">2026-10-07 | My Website</a>
+    <a href="https://aaronwatts.dev/blog/less-javascript/">2026-11-15 | Less JavaScript</a>
 </div>
 
 ## RSS Feeds

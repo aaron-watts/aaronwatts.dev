@@ -7,6 +7,36 @@
     <description>Topics will likely fall into the realm of nerdery, with hobbyist programming and web development,  tech gadgets, and maybe video games and books.</description>
     <category>Technology</category>
     <item>
+      <title>Less JavaScript</title>
+      <link>https://aaronwatts.dev/blog/less-javascript/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <description>How much JavaScript is the correct amount of JavaScript? Is it even necessary at all? Does it create more challenges than it solves? These are some of the questions I've been pondering recently.</description>
+      <guid>https://aaronwatts.dev/blog/less-javascript/</guid>
+      <content:encoded><![CDATA[<p id="description">How much JavaScript is the correct amount of JavaScript? Is it even necessary at all? Does it create more challenges than it solves? These are some of the questions I've been pondering recently.</p>
+
+<p>Does it even matter? In the grand scheme of things: no, probably not. But I like to think about these things anyway. In between adjusting to a new and challenging work schedule, I've finally found some time to spend at my computer. And I chose to use that time by finishing a project I had restarted. It was already a finished project, but I wanted to change a few processes and cut out a few potentially redundant steps. It has a companion website as part of the project. Naturally, I rebuilt that first as a warm up to the bulk of the heavy lifting. So that was done, all I had to do was write some Python. I sat down, and then went back a step and rebuilt the website yet again... I still haven't done the Python segment.</p>
+
+<blockquote>
+  <p>A computer science class was divided into two groups. One group had to build one perfect website. The second, had to build lots of websites. Not good ones, but lots of them, and fast.</p>
+</blockquote>
+
+<p>I forget where I first heard that anecdote. It was either on the CS50 course or a Udemy course I took. I know it wasn't the lecturer's own anecdote, I've heard it before in other forms. But the point is that the second group build a perfect website before the first group. While the first group were fussing over details trying to acheive perfection, the second group were learning by doing. Every website they built taught them something new. That's how I'm justifying wasting my own time to myself.</p>
+
+<p>Jokes aside, I do subscribe to the idea. When I was first learning to code, I wasn't really sure what I wanted to make, and I'd make the odd thing slowly and spend a lot of time on each project. Now, I have just a few projects. But crucially: I keep coming back to them. I keep reworking them. I enjoy it, and I have noticed how much more I learn and how much faster I learn it too.</p>
+
+<p>This weeks lesson has been one in the philosophy of JavaScript. I had a Single Page Application. SPA's rely on JavaScript to work. I rebuilt the application in React, decided that React is cool but it's not for me (I feel like maybe it creates as many problems as it solves, it feels nice to use at first but then things just become very cognitively demanding very quickly). So I stuck with Vanilla JavaScript and tidied the <code>app.js</code> file up by way of some sensible classes and such - this version hasn't been put in the repo yet, and it never will be now that I changed my mind again on it. I began considering if I even <em>wanted</em> my application to be a single page...</p>
+
+<p>Yes, JavScript <em>is</em> clever. Look at everything it can do! But does it <em>need</em> to do all that? My application uses an exisiting API, the TV Maze API to be exact. The reason I opted for an SPA, was because I wanted to control how the app connects to the API. I wanted to prevent a user from spamming the service from within my app. As I worked on the python half of the project, I noticed API calls were beginning to fail. My IP was being throttled on their servers. My fault: I should have saved the first fetch into a JSON file while I was working on the codebase - you live and learn. But then I noticed that when using the application on the same device I was experiencing throttling. More interestingly, I had been hotspotting my laptop from my mobile while I was working on the code, and my mobile was now experiencing throttling on the app only when using cellular data, and not on WiFi networks. They throttle by IP!</p>
+
+<p>This added perspective. Not only do they throttle by IP, but this also shows that JavaScript offloads API calls on to the user. This might be obvious, but I don't think I've ever seen this written down anywhere or been told by somebody that this is the case. So I don't have to worry about giving the user guard rails now, because if they throttle their IP it won't affect my application as a whole. I still am adding some safeguards, as I consider myself a good citizen, but I can stop worrying as much about it now as I did before.</p>
+
+<p>So, by that logic, my SPA doesn't need to be a single page anymore. I can use the internet the way it was intended, by using the HTTP requests as part of the logic cycle. Just think about that for a moment, every time you've had to worry about what view the user is in, and passing parameters between those. HTML does it without JavaScript. It also means I don't have to worry about user navigation. Sure, React has it's router and context, but as I've said already, I'd rather not.</p>
+
+<p>I don't want to put the application on a server, as it will be responsible for it's own API calls. The website isn't necessarily public facing, but still, I like it more when it works, I'd prefer not to run the risk. So it must remain static, which means I will still need to use some JavaScript, at the very least to make API calls and then populate the data given back. But I don't have to worry about views, or removing HTML or Objects in a way that preserves memory. I just have a page call it's single required API call, and load that data to a page. Done. I get the added bonus of sharable URL's. I can send <code>mywebsite.com/show/?id=216</code> to someone and they will see exactly what I was looking at when I sent it to them.</p>
+
+<p>There are, of course, downsides to this method. For example, I can't preserve data between views. I could do that on a server, but it would require session logic which is perhaps overkill for this project. And as mentioned, I don't want to have a server responsible for the API calls in case it gets throttled. I also have to ensure changes are consistent between pages - I now have three places where I might need to update a typo in the page header. But overall I think the good outweighs the bad in this case.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>My Website</title>
       <link>https://aaronwatts.dev/blog/my-website/</link>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
@@ -219,43 +249,6 @@ function init() {
     &lt;?php require PARTIALS_PATH . 'header.php' ?&gt;
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>]]></content:encoded>
-    </item>
-    <item>
-      <title>Hello, World!</title>
-      <link>https://aaronwatts.dev/blog/hello-world/</link>
-      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
-      <description>My blog has been abandoned. Welcome to my blog. I have just rebuilt this website's site management tools using PHP. I had intended to import my blog reel from a Publii site that I was using for blogging, with this site featuring more topical posts. But I have decided I will start anew here. Blog reels can fill up fast, after all.</description>
-      <guid>https://aaronwatts.dev/blog/hello-world/</guid>
-      <content:encoded><![CDATA[<p id="description">My blog has been abandoned. Welcome to my blog. I have just rebuilt this website's site management tools using PHP. I had intended to import my blog reel from a Publii site that I was using for blogging, with this site featuring more <em>topical</em> posts. But I have decided I will start anew here. Blog reels can fill up fast, after all.</p>
-
-<p>I've stopped using Publii, for now the site still <a href="https://blog.aaronwatts.dev">still exists</a>, although I may delete the repository at some point and just let my Cloudflare DNS redirect here. I looked to see if there was an easy way to export from Publii, and came across another recent-ish <a href="https://www.gregwalsh.com/exporting-publii-to-markdown-to-jekyll/">post by Greg Walsh</a>, about him making a similar decision. I'm pleased he's kept a Simple-ish design similar to the default Publii one. I really liked it, I've taken a little inspiration from it myself for this site, but not too much. I was a little surprised how complex the proccess of exporting from Publii was, considering it was part of their brand that your work should be <em>yours</em>. I suppose in every other sense of the word it is. Hopefully they make exporting easier in a later release.</p>
-
-<p>I was going to make a PHP scraper to dump the data into files and be done with it. But then I decided it might disturb the context of some of the posts, particularly where I mention my other website that is now this website. I had intended on exploring Publii more as well, but as I use a Raspberry Pi for computing, I was stuck on an older, unofficial release. I have an Intel device with the current version installed. But I'm not going to boot that up for one single task alone - although admittedly I will do that to play Sonic Mania on Steam.</p>
-
-<p>I don't often use pictures for my blog - so I must remember to adjust the static site generator not to expect them ... and, done! It was just a simple case of adjusting a line in the PHP:</p>
-
-<pre class="language-php"><code>// Old
-$imgUrl = $dom-&gt;querySelector('img')-&gt;getAttribute('src');
-
-// New
-$img = $dom-&gt;querySelector('img');
-$imgUrl = $img !== null ? $img-&gt;getAttribute('src') : "";</code></pre>
-
-<p>And one in the <code>feed.php</code> template:</p>
-
-<pre class="language-php"><code>&lt;!-- Old --&gt;
-&lt;enclosure url="&lt;?= $imgUrl ?&gt;" type="image/jpeg" length="0" /&gt;
-&lt;media:thumbnail url="&lt;?= $imgUrl ?&gt;" width="1920" height="1080" /&gt;
-&lt;media:content url="&lt;?= $imgUrl ?&gt;" type="image/jpeg" /&gt;
-
-&lt;!-- New --&gt;
-&lt;?php if (strlen($imgUrl) &gt; 0): ?&gt;
-  &lt;enclosure url="&lt;?= $imgUrl ?&gt;" type="image/jpeg" length="0" /&gt;
-  &lt;media:thumbnail url="&lt;?= $imgUrl ?&gt;" width="1920" height="1080" /&gt;
-  &lt;media:content url="&lt;?= $imgUrl ?&gt;" type="image/jpeg" /&gt;
-&lt;?php endif; ?&gt;</code></pre>
-
-<p>Oh yeah, and I can include XML in my RSS feed on this site's version of my blog - which I couldn't in Publii due to the way it handled it's Atom feed. So expect more of that. Take that Publii!</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
