@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="I've been working on a project lately. I like music while I do it. My Volumio touchscreen web radio has been degrading over the past few months - plugins have been stopping working. So I decided to take a look a it."/>
+    <meta name="keywords" content="raspberry pi, hobbies"/>
+
+    <title>AWD - Raspberry Distractions</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png"/>
+    <link rel="manifest" href="/site.webmanifest"/>
+
+    <link rel="canonical" href="https://aaronwatts.dev/blog/raspberry-distractions"/>
+    <link href="https://aaronwatts.dev/feed.xml" rel="alternate" title="AaronWattsDev RSS Feed - All" type="application/rss+xml"/>
+    <link href="https://aaronwatts.dev/blog/feed.xml" rel="alternate" title="AaronWattsDev RSS Feed - Blog" type="application/rss+xml"/>
+    <link href="https://aaronwatts.dev/guides/feed.xml" rel="alternate" title="AaronWattsDev RSS Feed - Guides" type="application/rss+xml"/>
+    <link href="https://aaronwatts.dev/tech/feed.xml" rel="alternate" title="AaronWattsDev RSS Feed - Tech" type="application/rss+xml"/>
+
+    <meta property="og:title" content="Raspberry Distractions"/>
+    <meta property="og:site_name" content="aaronwatts@dev"/>
+    <meta property="og:description" content="I've been working on a project lately. I like music while I do it. My Volumio touchscreen web radio has been degrading over the past few months - plugins have been stopping working. So I decided to take a look a it."/>
+    <meta property="og:url" content="https://aaronwatts.dev/blog/raspberry-distractions"/>
+    <meta property="og:type" content="article"/>
+    <meta property="og:article:published_time" content="2026-12-13"/>
+
+    <link rel="preload" href="/assets/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin />
+    
+    <link rel="stylesheet" href="/assets/styles/style.css">
+    <link rel="stylesheet" href="/assets/styles/comments.css">
+
+        <script type="application/ld+json">{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://aaronwatts.dev/blog/raspberry-distractions/"
+  },
+  "headline": "Raspberry Distractions"
+  "datePublished": "2026-12-13",
+  "description": "I've been working on a project lately. I like music while I do it. My Volumio touchscreen web radio has been degrading over the past few months - plugins have been stopping working. So I decided to take a look a it.",
+  "author": {
+    "@type": "Person",
+    "name": "aaronwatts@dev"
+  }
+}</script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a 
+              href="/">aaronwatts@dev</a></li><span
+              aria-hidden="true" class="term-dir"></span><li><span
+              aria-hidden="true" class="breadcrumb--seperator"></span><a 
+              href="/blog/">blog</a></li><li><span
+              aria-hidden="true" class="breadcrumb--seperator"></span><a
+              href="" aria-current="page">raspberry-distractions</a></li><span
+              aria-hidden="true" class="term-priv"></span>
+        </ol>
+      </nav>
+<div class="svg-container">
+  <a href="/rss">
+    <span class="screen-reader-text">RSS Feeds</span>
+    <svg class="rss">
+      <use href="/assets/svg/svg-map.svg#rss-feed" />
+    </svg>
+  </a>
+</div>
+
+    </header>
+
+
+    <aside class="wpm"><p><small>Estimated reading time: 4 minutes</small></p></aside>
+
+    <main>
+      <article>
+        <header>
+  <ul class="topic-container">
+    <li class="topic">raspberry pi</li>
+    <li class="topic">hobbies</li>
+  </ul>
+  <h1>Raspberry Distractions</h1>
+  <time datetime="2026-12-13">13th December, 2026</time>
+</header>
+
+<p id="description">I've been working on a project lately. I like music while I do it. My Volumio touchscreen web radio has been degrading over the past few months - plugins have been stopping working. So I decided to take a look a it.</p>
+
+<p>The Spotify plugin stopped working a while ago, recently the Soundcloud one did also. I've been growing bored of my selection of radio stations, so I decided this had to be remedied. These problems normally show up on the forums at some point after they occur with a helpful fix. This was just not happening this time. When I investigated, I found Volumio had moved onto version 4 some time ago - I was still running version 3. So I decided to fix that first and see if it would be an easy solution.</p>
+
+<p>Except it wasn't easy. It feels like the set up for Volumio changes drastically at every version. My first installation involved connecting to Volumio's own impromptu wifi network to configure the Raspberry Pi. The second involved finding the device with the Volumio android app. Todays process meant connecting to ethernet to configure. Personally, I feel like that is kind of a step backwards to how things have been previously.</p>
+
+<p>What's more, the documentation is nil, so I had to figure that out for myself. In leui of documentation there is a pre-written set of instructions to feed to your AI agent.. But I don't have an AI agent. Anyway, I eventually figured out that the only way I can connect the device on the first boot this time, is over ethernet, and I managed to get through simple enough set up process.</p>
+
+<p>I still have my Volumio running off an SD card, which is hard to get to now inside my touch screen stand and beneath my DAC card. It's a lot to go through each time you need to get at the board. I ought to switch to a USB stick perhaps.</p>
+
+<p>After eventually getting Volumio working, I went to install the first plugin - the touchscreen display plugin. It failed. After not finding any documentation the first time I just went straight to Chat GPT. The set up had gone wrong, and I needed to remove the SD card again (f*?k me!) to resize a partition before I could install plugins. Whatever, I want to be able to work with music, I'll do it. I'll take this whole device apart once more to get to the SD card. Then it will work.</p>
+
+<p>The plugin worked, it installed. Now to install Spotify! ... It doesn't work. So I've spent a few hours on getting myself into the exact same position as earlier, but with version 4 of Volumio instead of 3. I did however get the Soundcloud plugin working though, so I can listen to my tracks that way at least.</p>
+
+<p>This whole process should have been annoying. But it wasn't. I don't do very much with Raspberry Pi anymore, I seem to have slid from Raspberry Pi into just learning to code on one. I set up the Coolify server a little while ago, but once it's set up it just kind of runs, debugging it is a computing challenge, not a Raspberry Pi one. I wouldn't elect to waste my time on this kind of stuff every time I intend to sit down and do something productive, but if I'm being honest, today it was quite a nice diversion from the chaos that December often brings.</p>
+      </article>
+    </main>
+
+    <div id="comments" class="noscript"></div>
+    <script src="https://comments.aaronwatts.dev/public/embed.js" defer></script>
+
+    <nav aria-labelledby="to-top">
+      <a href="#top" id="to-top">Back to Top</a>
+    </nav>
+
+    <nav aria-label="More Articles">
+
+      <div class="prev">
+        <p>Previous</p>
+        <p><a href="/blog/less-javascript/" rel="prev">Less JavaScript</a></p>
+      </div>
+    </nav>
+
+    <script>
+      window.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.noscript').forEach(function(i) {
+          i.classList.remove('noscript');
+        });
+      });
+    </script>
+<footer>
+  Made by Hand<br />Powered by Raspberry Pi
+</footer>
+      </body>
+</html>
+

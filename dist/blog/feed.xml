@@ -7,6 +7,28 @@
     <description>Topics will likely fall into the realm of nerdery, with hobbyist programming and web development,  tech gadgets, and maybe video games and books.</description>
     <category>Technology</category>
     <item>
+      <title>Raspberry Distractions</title>
+      <link>https://aaronwatts.dev/blog/raspberry-distractions/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I've been working on a project lately. I like music while I do it. My Volumio touchscreen web radio has been degrading over the past few months - plugins have been stopping working. So I decided to take a look a it.</description>
+      <guid>https://aaronwatts.dev/blog/raspberry-distractions/</guid>
+      <content:encoded><![CDATA[<p id="description">I've been working on a project lately. I like music while I do it. My Volumio touchscreen web radio has been degrading over the past few months - plugins have been stopping working. So I decided to take a look a it.</p>
+
+<p>The Spotify plugin stopped working a while ago, recently the Soundcloud one did also. I've been growing bored of my selection of radio stations, so I decided this had to be remedied. These problems normally show up on the forums at some point after they occur with a helpful fix. This was just not happening this time. When I investigated, I found Volumio had moved onto version 4 some time ago - I was still running version 3. So I decided to fix that first and see if it would be an easy solution.</p>
+
+<p>Except it wasn't easy. It feels like the set up for Volumio changes drastically at every version. My first installation involved connecting to Volumio's own impromptu wifi network to configure the Raspberry Pi. The second involved finding the device with the Volumio android app. Todays process meant connecting to ethernet to configure. Personally, I feel like that is kind of a step backwards to how things have been previously.</p>
+
+<p>What's more, the documentation is nil, so I had to figure that out for myself. In leui of documentation there is a pre-written set of instructions to feed to your AI agent.. But I don't have an AI agent. Anyway, I eventually figured out that the only way I can connect the device on the first boot this time, is over ethernet, and I managed to get through simple enough set up process.</p>
+
+<p>I still have my Volumio running off an SD card, which is hard to get to now inside my touch screen stand and beneath my DAC card. It's a lot to go through each time you need to get at the board. I ought to switch to a USB stick perhaps.</p>
+
+<p>After eventually getting Volumio working, I went to install the first plugin - the touchscreen display plugin. It failed. After not finding any documentation the first time I just went straight to Chat GPT. The set up had gone wrong, and I needed to remove the SD card again (f*?k me!) to resize a partition before I could install plugins. Whatever, I want to be able to work with music, I'll do it. I'll take this whole device apart once more to get to the SD card. Then it will work.</p>
+
+<p>The plugin worked, it installed. Now to install Spotify! ... It doesn't work. So I've spent a few hours on getting myself into the exact same position as earlier, but with version 4 of Volumio instead of 3. I did however get the Soundcloud plugin working though, so I can listen to my tracks that way at least.</p>
+
+<p>This whole process should have been annoying. But it wasn't. I don't do very much with Raspberry Pi anymore, I seem to have slid from Raspberry Pi into just learning to code on one. I set up the Coolify server a little while ago, but once it's set up it just kind of runs, debugging it is a computing challenge, not a Raspberry Pi one. I wouldn't elect to waste my time on this kind of stuff every time I intend to sit down and do something productive, but if I'm being honest, today it was quite a nice diversion from the chaos that December often brings.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Less JavaScript</title>
       <link>https://aaronwatts.dev/blog/less-javascript/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
@@ -227,28 +249,6 @@ function init() {
       <enclosure url="/images/blog/unicorn.webp" type="image/jpeg" length="0" />
       <media:thumbnail url="/images/blog/unicorn.webp" width="1920" height="1080" />
       <media:content url="/images/blog/unicorn.webp" type="image/jpeg" />
-    </item>
-    <item>
-      <title>PHP Template Partials</title>
-      <link>https://aaronwatts.dev/blog/php-template-partials/</link>
-      <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
-      <description>This won't be long enough to make it into the guides section of my site. But from enquiring with search engines, I couldn't find an answer that gave an answer that was quite complex compared to how a partial normally works, or showed how to do PHP partials with X framework. So I'm including in my blog as a note.</description>
-      <guid>https://aaronwatts.dev/blog/php-template-partials/</guid>
-      <content:encoded><![CDATA[<p id="description">This won't be long enough to make it into the guides section of my site. But from enquiring with search engines, I couldn't find an answer that gave an answer that was quite complex compared to how a partial normally works, or showed how to do PHP partials with <em>X</em> framework. So I'm including in my blog as a note.</p>
-
-<p>I was having trouble working out how to include partials in my PHP templates. But this morning I had that <em>well, duh!</em> moment and rigged some up for my website. The same way I <code>require</code> a template, I just needed to <code>require</code> the partial within the template itself. So now I can make adjustments to things like my footer once, and not have to worry about consistency across pages.</p>
-
-<pre class="language-php"><code>&lt;!-- header.php --&gt;
-&lt;header&gt;
-  &lt;h1&gt;Welcome to my website!&lt;/h1&gt;
-&lt;/header&gt;
-
-&lt;!-- index.php --&gt;
-&lt;html&gt;
-  &lt;body&gt;
-    &lt;?php require PARTIALS_PATH . 'header.php' ?&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>]]></content:encoded>
     </item>
   </channel>
 </rss>
