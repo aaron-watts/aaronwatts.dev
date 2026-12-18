@@ -5,7 +5,7 @@
 ## Latest Article
 
 <div id="latest">
-    <a href="https://aaronwatts.dev/blog/raspberry-distractions/">2026-12-13 | Raspberry Distractions</a>
+    <a href="https://aaronwatts.dev/guides/html-templates-with-php/">2026-12-18 | HTML templates with PHP</a>
 </div>
 
 ## RSS Feeds

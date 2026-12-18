@@ -7,6 +7,194 @@
     <description>The most recent content on AaronWattsDev</description>
     <category>Technology</category>
     <item>
+      <title>HTML templates with PHP</title>
+      <link>https://aaronwatts.dev/guides/html-templates-with-php/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Static websites made with HTML carry a lot of advantages. But consistency across pages is not one of them. For example, changes to a nav bar or footer that you might want to occur across the entire website need to be made per page. In these situations it is a simple enough mistake to miss a page or forget to implement a change somewhere. Without too much additional work, PHP can provide a templating system, and provide consistency across pages for a simple HTML website.</description>
+      <guid>https://aaronwatts.dev/guides/html-templates-with-php/</guid>
+      <content:encoded><![CDATA[<section id="intro" title="Intro">
+  <p id="description">Static websites made with HTML carry a lot of advantages. But consistency across pages is not one of them. For example, changes to a nav bar or footer that you might want to occur across the entire website need to be made per page. In these situations it is a simple enough mistake to miss a page or forget to implement a change somewhere. Without too much additional work, PHP can provide a templating system, and provide consistency across pages for a simple HTML website.</p>
+
+  <p>I've already taken a look at <a href="/guides/php-static-site-generator">using PHP to generate a blog</a>. This was my first project with PHP; it's messy, it's scrappy, but it works — I use it to generate this website. It uses routing and a whole lot of logic to build a blogging site. But it is overkill for a simple static website, such as a profile site. For something inherently less complex, we can simplify the process a lot, and just focus on being able to reuse blocks of HTML without having to rely on a framework or a server.</p>
+</section>
+
+<section id="setting-up-the-environment" title="Setting Up the Environment">
+  <h2>Setting Up the Environment</h2>
+
+  <p>You will obviously need PHP. I use Debian, so Windows and Mac users: you might want to use a search engine for this part. We will only require the <code>php</code> and <code>php-cli</code> packages, which are easily installed using the package manager.</p>
+
+  <pre class="language-none command-line" data-user="aaron-watts" data-host="dev"><code>sudo apt install php php-cli</code></pre>
+
+  <p>In your project directory, we will want a directory for the PHP code, and a directory for the static website, usually named <code>dist</code> but I often use <code>docs</code> for simplicity when I know I will be hosting with GitHub Pages. I will use <code>dist</code> for this example though. We will also want to mimic our desired structure for the final site, replacing any HTML files with PHP ones. We can leave the <code>dist</code> directory empty for now as we will be filling it programmatically using the <code>php</code> directory. Within the <code>php</code> directory we will also want a <code>partials</code> folder for our chunks of HTML that we wish to reuse.</p>
+
+  <p><small>NOTE: using index files in folders will mean the site links work as intended regardless of how the file is served (PHP server verses live-server with HTML)</small></p>
+
+  <pre class="language-treeview"><code>project_root/
+├── dist/
+└── php/
+    ├── assets/
+    |   └── styles/
+    |       └── main.css
+    ├── partials/
+    |   ├── header.php
+    |   └── footer.php
+    ├── about/
+    |   └── index.php
+    ├── contact/
+    |   └── index.php
+    └── index.php</code></pre>
+
+  <p>To serve the PHP version of the site simply change to the <code>php</code> directory and run the following.</p>
+
+  <pre class="language-none command-line" data-user="aaronwatts" data-host="dev"><code>cd php
+php -S 127.0.0.1:8081</code></pre>
+
+  <p><small>NOTE: using port 8081 should prevent clashing with live-server which normally runs on port 8080</small></p>
+</section>
+
+<section id="making-the-partials" title="Making the Partials">
+  <h2>Making the Partials</h2>
+
+  <p>Making the partials is the simple part. Simply create the blocks of HTML you wish to resuse across the website.</p>
+
+  <pre class="language-html"><code>&lt;!-- header.php --&gt;
+&lt;header&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/about/"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/contact/"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+
+  <pre class="language-html"><code>&lt;!-- footer.php --&gt;
+&lt;footer&gt;
+  &lt;p&gt;Made by aaronwatts.dev&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+</section>
+
+<section id="including-the-partials" title="Including the Partials">
+  <h2>Including the Partials</h2>
+
+  <p>When we write to our indexes, we need to remember to set the root directory so the scripts work as intended when we build the static site. The root directory changes relatively for where each index is placed: the main <code>index.php</code> <em>is</em> already in the root.</p>
+
+  <pre class="language-php"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;?php
+$root = __DIR__ . DIRECTORY_SEPARATOR;
+define('PARTIALS', $root . 'partials' . DIRECTORY_SEPARATOR);
+?&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Home&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/assets/styles/main.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <p>However the index files for <em>About</em> and <em>Contact</em> is in the next level down from root.</p>
+
+  <pre class="language-php"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;?php
+$root = dirname(__DIR__) . DIRECTORY_SEPARATOR;
+define('PARTIALS', $root . 'partials' . DIRECTORY_SEPARATOR);
+?&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;About&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/assets/styles/main.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <p>The magic <code>__DIR__</code> constant returns the directory of the current file, and the <code>dirname</code> function returns the directory of a file given to it as a parameter; by combining them we can access the parent directory of the nested indexes, and use that to define the path to the partials directory.</p>
+
+  <p>With the partials directory set, we can now include our partials to populate our pages.</p>
+
+  <pre class="language-php"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;?php
+$root = dirname(__DIR__) . DIRECTORY_SEPARATOR;
+define('PARTIALS', $root . 'partials' . DIRECTORY_SEPARATOR);
+?&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Contact&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/assets/styles/main.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;?php include_once(PARTIALS . 'header.php') ?&gt;
+
+  &lt;main&gt;
+    &lt;h1&gt;Contact Me&lt;/h1&gt;
+    &lt;form&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+
+&lt;?php include_once(PARTIALS . 'footer.php') ?&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</section>
+
+<section id="building-the-static-site" title="Building the Static Site">
+  <h2>Building the Static Site</h2>
+
+  <p>All that's left to do is to build the static website. Using the <code>php-cli</code> package we can write a short bash script to build the directory structure, copy our assets, and print the output of each php index file to the <code>dist</code> directory. Create a <code>build.sh</code> file in the <code>php</code> directory.</p>
+
+  <pre class="language-bash"><code>#!/bin/bash
+
+# Bash magic to get the directory of the script
+PHP_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &amp;&gt; /dev/null &amp;&amp; pwd )
+
+PROJECT_ROOT="$(dirname "$PHP_DIR")"
+BUILD_DIR="${PROJECT_ROOT}/dist"
+
+# If "dist" directory exists, delete it and start anew
+rm -R "${BUILD_DIR}"
+
+# Create a new "dist" directory
+mkdir "${BUILD_DIR}"
+
+# Create page directories
+mkdir "${BUILD_DIR}/about" "${BUILD_DIR}/contact"
+
+# Write return values of PHP scripts to their corresponding HTML files
+php "${PHP_DIR}/index.php" &gt; "${BUILD_DIR}/index.html"
+php "${PHP_DIR}/search/index.php" &gt; "${BUILD_DIR}/search/index.html"
+php "${PHP_DIR}/show/index.php" &gt; "${BUILD_DIR}/show/index.html"
+
+# Copy the assets directory to dist
+cp -R "${PHP_DIR}/assets" "${BUILD_DIR}"</code></pre>
+
+  <p>Finally, we just need to make the script executable, and then run it.</p>
+
+  <pre class="language-none command-line" data-user="aaronwatts" data-host=""><code>chmod u+x build.sh
+./build.sh</code></pre>
+
+  <p>As if by magic, your static site will have been built in the <code>dist</code> directory and ready to deploy. At this point, it would be wise to run it with a live-server just to check everything is working before you deploy.</p>
+</section>]]></content:encoded>
+      <enclosure url="/images/guides/php-static-site-generator.webp" type="image/jpeg" length="0" />
+      <media:thumbnail url="/images/guides/php-static-site-generator.webp" width="1920" height="1080" />
+      <media:content url="/images/guides/php-static-site-generator.webp" type="image/jpeg" />
+    </item>
+    <item>
       <title>Raspberry Distractions</title>
       <link>https://aaronwatts.dev/blog/raspberry-distractions/</link>
       <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
@@ -544,18 +732,6 @@ const results = idx.search(query);</code></pre>
 <p>I'm pretty happy with the result. I enjoyed working on it so much that I may do a guide in the near future. I've deployed the changes and eveything seems to be working fine so far. For it to work I had to generate a JSON feed with the text from all the posts across my site, and some additional data to build the DOM. The file is a little heavy at 168.9kB - more than any other file on my website but I'd argue that it's still perfectly acceptable. The JetBrains woff file isn't too far behind at 113.7kB - maybe I should look at a few other ligature monospace fonts? The JSON feed was easy enough to generate with PHP, and of course it's deployed from a static file so it's only ever my machine doing the work prior deployment with regard to the PHP code.</p>
 
 <p>There were some upgrade options, such as fuzzy search and returning indices of the matches. But after experimenting, I decided fuzzy search returns far too many matches for <em>"raspberry pi"</em> - by default it tokenises the query, and pi with a fuzz setting of just 1 becomes far too lenient. The indices might have been helpful if the text samples were smaller. I don't imagine it being too difficult to iterate backwards through the string indices and plug in some <code>mark</code> tags to highlight the matches, but my text samples are just too large so it's not worth it. So I just stuck with the defaults, and I'm just presenting my results as I would a list of posts in any of the blog feeds, albeit without the option to filter topics.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>My Path From Here</title>
-      <link>https://aaronwatts.dev/blog/my-path-from-here/</link>
-      <pubDate>Sun, 09 Aug 2026 00:00:00 +0000</pubDate>
-      <description>I've been finding time to spend coding recently. I've learned a little PHP and applied it. My energy is high, but my focus and direction are low.</description>
-      <guid>https://aaronwatts.dev/blog/my-path-from-here/</guid>
-      <content:encoded><![CDATA[<p id="description">I've been finding time to spend coding recently. I've learned a little PHP and applied it. My energy is high, but my focus and direction are low.</p>
-
-<p>I suppose that this is a post just to keep me mentally on track. I've found time, against the odds, to learn a little PHP and apply it. That's got me excited to be at my computer again. I also migrated my site over to my Coolify server. Migrating and changing my build tools also meant I had to fix a few bugs that slipped through in all the excitement. I also made some quality of life changes to my website, and dusted off an old checklist of a few things I wanted to implement but never got round to, and ticked those all off too.</p>
-
-<p>So I'm here because I started learning PHP. And now my enthusiasm is high but not pointed anywhere in particular, so I'm doing that thing where I get pulled toward anything I find remotely interesting. <em>Distractions</em>. Carry on with PHP - if just the syntax got me this excited then I ought to force myself back on track and keep going.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
